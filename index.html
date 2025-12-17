@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>My Store</h1>
+          <p>Simple goods, fast checkout</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="search" placeholder="Search products...">
+
+        <!-- kept sort + clear, removed min/max inputs -->
+        <div class="filters" aria-hidden="false">
+          <select id="sort">
+            <option value="default">Sort</option>
+            <option value="price-asc">Price ↑</option>
+            <option value="price-desc">Price ↓</option>
+            <option value="name-asc">Name A→Z</option>
+            <option value="name-desc">Name Z→A</option>
+          </select>
+          <button id="filter-clear" class="btn">Clear</button>
+        </div>
+
+        <!-- User area: shows login/signup or user + logout -->
+        <div id="user-area" style="display:flex;gap:8px;align-items:center;margin-left:8px">
+          <div id="user-display" style="display:none">
+            <span id="user-name" style="font-weight:600"></span>
+            <button id="logout" class="btn" style="margin-left:6px">Logout</button>
+          </div>
+          <div id="auth-buttons" style="display:flex;gap:6px">
+            <button id="login-btn" class="btn">Login</button>
+            <button id="signup-btn" class="btn">Sign up</button>
+          </div>
+        </div>
+
+        <button id="cart-button" class="btn" aria-label="Open cart">
+          Cart <span id="cart-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="product-list"></main>
+  </div>
+
+  <!-- Cart sidebar -->
+  <aside id="cart" aria-hidden="true">
+    <button id="close-cart" class="btn" title="Close">✕</button>
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div id="cart-empty" style="padding:1rem 0;color:var(--muted)">Cart is empty.</div>
+    <div id="cart-summary" style="margin-top:1rem;display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="color:var(--muted)">Subtotal</div>
+        <div style="font-weight:700"><span id="cart-subtotal">0</span></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between">
+        <button id="checkout" class="btn">Checkout</button>
+        <button id="clear-cart" class="btn">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button id="checkout-close" class="btn modal-close" title="Close">✕</button>
+      <h3>Checkout</h3>
+      <form id="checkout-form">
+        <div class="form-row">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="form-row">
+          <label for="address">Address</label>
+          <input id="address" name="address" required />
+        </div>
+        <div class="form-row small">
+          <div style="flex:1">
+            <label for="city">City</label>
+            <input id="city" name="city" required />
+          </div>
+          <div style="width:120px">
+            <label for="pincode">Pincode</label>
+            <input id="pincode" name="pincode" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="payment">Payment method</label>
+          <select id="payment" name="payment">
+            <option value="cod">Cash on delivery</option>
+            <option value="card">Card (placeholder)</option>
+            <option value="upi">UPI (placeholder)</option>
+          </select>
+        </div>
+
+        <div class="form-row" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <div>Subtotal: <strong id="checkout-subtotal">₹0</strong></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="checkout-cancel" class="btn">Cancel</button>
+            <button type="submit" class="btn primary">Place order</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth modal (login / signup) -->
+  <div id="auth-modal" class="modal" aria-hidden="true" style="display:none">
+    <div class="modal-panel" style="max-width:420px">
+      <button id="auth-close" class="btn modal-close" title="Close">✕</button>
+      <h3 id="auth-title">Login</h3>
+      <form id="auth-form">
+        <div class="form-row">
+          <label for="auth-fullName" id="lbl-fullName" style="display:none">Full name</label>
+          <input id="auth-fullName" name="fullName" placeholder="Full name" style="display:none" />
+        </div>
+        <div class="form-row">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" name="email" type="email" required />
+        </div>
+        <div class="form-row">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" required />
+        </div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:13px;color:var(--muted)"><a href="#" id="auth-switch">Switch to Sign up</a></div>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="auth-cancel" class="btn">Cancel</button>
+            <button type="submit" class="btn primary" id="auth-submit">Continue</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>© 2025 My Store</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

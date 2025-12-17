@@ -1,0 +1,5 @@
+[
+  { "name": "Shoes", "price": 1999, "image": "shoes.jpeg" },
+  { "name": "T-shirt", "price": 799, "image": "tshirt.jpeg" },
+  { "name": "Backpack", "price": 1499, "image": "backpack.png" }
+]
