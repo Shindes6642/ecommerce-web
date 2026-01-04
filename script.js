@@ -4,10 +4,30 @@ let PRODUCTS = [];
 
 // embedded products.json fallback (added)
 const PRODUCTS_JSON = [
-  { "name": "Shoes", "price": 1999, "image": "shoes.jpeg" },
-  { "name": "T-shirt", "price": 799, "image": "T-shirt.jpeg" },
-  { "name": "Backpack", "price": 1499, "image": "backpack.png" }
+  { "name": "Shoes", "price": 1999, "image": "./pic/shoes.jpeg" },
+  { "name": "T-shirt", "price": 799, "image": "./pic/t-shirt.jpeg" },
+  { "name": "Backpack", "price": 1499, "image": "./pic/backpack.png" },
+  { "name": "Hoodie", "price": 1299, "image": "./pic/hoodie.jpg" },
+  { "name": "Sneakers", "price": 2299, "image": "./pic/sneakers.jpg" },
+  { "name": "Cap", "price": 499, "image": "./pic/cap.jpg" },
+  { "name": "Sweatshirt", "price": 1099, "image": "./pic/sweatshirt.jpg" },
+  { "name": "Jeans", "price": 1899, "image": "./pic/jeans.jpg" },
+  { "name": "Watch", "price": 2999, "image": "./pic/watch.jpg" },
+  { "name": "Sunglasses", "price": 899, "image": "./pic/sunglasses.jpg" },
+  { "name": "Tote Bag", "price": 699, "image": "./pic/tote bag.jpg" },
+  { "name": "Mug", "price": 399, "image": "./pic/mug.jpg" },
+  { "name": "Poster", "price": 599, "image": "./pic/poster.jpg" },
+  { "name": "Phone Case", "price": 599, "image": "./pic/phonecase.jpg" },
+  { "name": "Socks", "price": 299, "image": "./pic/socks.jpg" },
+  { "name": "Tank Top", "price": 699, "image": "./pic/tanktop.jpg" },
+  { "name": "Jacket", "price": 2499, "image": "./pic/jacket.jpg" },
+  { "name": "Belt", "price": 799, "image": "./pic/belt.jpg" },
+  { "name": "Wallet", "price": 1199, "image": "./pic/wallet.jpg" },
+  { "name": "Yoga Pants", "price": 1499, "image": "./pic/yogapants.jpg" }
 ];
+
+
+
 
 const selectors = {
   productList: document.getElementById('product-list'),
